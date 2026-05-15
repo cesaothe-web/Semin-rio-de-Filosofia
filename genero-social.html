@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Construção Social do Gênero</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #1a1018;
+  --cream: #f5f0e8;
+  --warm: #e8dfd0;
+  --rose: #c4715a;
+  --rose-light: #e8a090;
+  --gold: #b8965a;
+  --sage: #7a8f6e;
+  --muted: #6b5f5a;
+  --card: #faf7f2;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ─── HEADER ─── */
+header {
+  position: relative;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 100px 24px 80px;
+  text-align: center;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 60%, rgba(196,113,90,0.18) 0%, transparent 60%),
+              radial-gradient(ellipse at 75% 30%, rgba(184,150,90,0.12) 0%, transparent 55%);
+}
+.header-tag {
+  display: inline-block;
+  border: 1px solid rgba(245,240,232,0.3);
+  color: rgba(245,240,232,0.7);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 2px;
+  margin-bottom: 28px;
+}
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  position: relative;
+}
+header h1 em {
+  font-style: italic;
+  color: var(--rose-light);
+}
+header p {
+  max-width: 560px;
+  margin: 0 auto 36px;
+  color: rgba(245,240,232,0.7);
+  font-size: 1rem;
+  position: relative;
+}
+.header-refs {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  position: relative;
+}
+.ref-chip {
+  background: rgba(245,240,232,0.08);
+  border: 1px solid rgba(245,240,232,0.15);
+  color: rgba(245,240,232,0.6);
+  font-size: 0.78rem;
+  padding: 5px 14px;
+  border-radius: 2px;
+}
+
+/* ─── NAV ─── */
+nav {
+  background: var(--ink);
+  border-top: 1px solid rgba(245,240,232,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  overflow-x: auto;
+}
+nav a {
+  color: rgba(245,240,232,0.55);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 14px 18px;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+nav a:hover { color: var(--rose-light); }
+
+/* ─── MAIN ─── */
+main { max-width: 820px; margin: 0 auto; padding: 0 20px 80px; }
+
+/* ─── SECTION ─── */
+section { padding: 64px 0 0; }
+
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.eyebrow-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.8rem;
+  color: var(--rose);
+  font-weight: 700;
+}
+.eyebrow-line {
+  flex: 1;
+  height: 1px;
+  background: var(--warm);
+  max-width: 48px;
+}
+.eyebrow-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 20px;
+  color: var(--ink);
+}
+section p {
+  color: #3d3330;
+  font-size: 0.97rem;
+  margin-bottom: 16px;
+}
+
+/* ─── DESTAQUE ─── */
+.destaque {
+  background: var(--ink);
+  color: var(--cream);
+  border-left: 4px solid var(--rose);
+  padding: 20px 24px;
+  margin: 24px 0;
+  border-radius: 0 6px 6px 0;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.destaque span {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-style: normal;
+  font-size: 0.78rem;
+  color: rgba(245,240,232,0.5);
+  margin-top: 8px;
+  letter-spacing: 0.06em;
+}
+
+/* ─── TABELA ─── */
+.tabela-genero {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(26,16,24,0.07);
+}
+.tabela-genero thead tr {
+  background: var(--ink);
+  color: var(--cream);
+}
+.tabela-genero th {
+  padding: 13px 18px;
+  text-align: left;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.tabela-genero td {
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--warm);
+  background: var(--card);
+  color: #3d3330;
+}
+.tabela-genero tr:last-child td { border-bottom: none; }
+.tabela-genero td:first-child { color: var(--rose); font-weight: 600; }
+
+/* ─── CARDS GRID ─── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 0;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--warm);
+  border-radius: 8px;
+  padding: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,16,24,0.09); }
+.card-icon { font-size: 1.6rem; margin-bottom: 10px; }
+.card h3 { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 8px; color: var(--ink); }
+.card p { font-size: 0.85rem; color: var(--muted); margin: 0; line-height: 1.5; }
+
+/* ─── PENSADORAS ─── */
+.pensadoras { display: flex; flex-direction: column; gap: 14px; margin: 24px 0; }
+.pensadora {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--card);
+  border: 1px solid var(--warm);
+  border-radius: 8px;
+  padding: 18px;
+}
+.pensadora-inicial {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pensadora h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+.pensadora p { font-size: 0.84rem; color: var(--muted); margin: 0; line-height: 1.5; }
+
+/* ─── DIVISOR ─── */
+.divisor {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 48px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.divisor::before, .divisor::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--warm);
+}
+
+/* ─── QUIZ ─── */
+#quiz {
+  background: var(--ink);
+  border-radius: 12px;
+  padding: 40px 36px;
+  margin-top: 64px;
+  color: var(--cream);
+}
+.quiz-header { text-align: center; margin-bottom: 32px; }
+.quiz-tag {
+  display: inline-block;
+  background: rgba(196,113,90,0.2);
+  border: 1px solid rgba(196,113,90,0.4);
+  color: var(--rose-light);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 2px;
+  margin-bottom: 16px;
+}
+.quiz-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.quiz-header p { color: rgba(245,240,232,0.55); font-size: 0.9rem; }
+
+/* progresso quiz */
+.q-progresso {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: rgba(245,240,232,0.45);
+  margin-bottom: 8px;
+}
+.q-barra-bg {
+  background: rgba(245,240,232,0.1);
+  border-radius: 99px;
+  height: 4px;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+.q-barra-fill {
+  background: var(--rose);
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+.q-numero {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rose-light);
+  margin-bottom: 10px;
+}
+.q-texto {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--cream);
+  margin-bottom: 20px;
+}
+.q-opcoes { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.q-opcao {
+  background: rgba(245,240,232,0.05);
+  border: 1px solid rgba(245,240,232,0.12);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  color: rgba(245,240,232,0.8);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+  width: 100%;
+}
+.q-opcao:hover:not(:disabled) {
+  background: rgba(245,240,232,0.1);
+  border-color: rgba(245,240,232,0.3);
+  color: var(--cream);
+}
+.q-opcao.correta {
+  background: rgba(122,143,110,0.2);
+  border-color: var(--sage);
+  color: #c8dbbf;
+}
+.q-opcao.errada {
+  background: rgba(196,113,90,0.15);
+  border-color: var(--rose);
+  color: var(--rose-light);
+}
+.q-opcao:disabled { cursor: default; }
+
+.q-feedback {
+  display: none;
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  color: rgba(245,240,232,0.85);
+  border-left: 3px solid;
+}
+.q-feedback.show { display: block; }
+.q-feedback.ok { background: rgba(122,143,110,0.12); border-color: var(--sage); }
+.q-feedback.nao { background: rgba(196,113,90,0.1); border-color: var(--rose); }
+
+.q-btn {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  background: var(--rose);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  font-family: 'DM Sans', sans-serif;
+}
+.q-btn:hover { background: #b5634b; transform: translateY(-1px); }
+
+/* resultado */
+.q-resultado { text-align: center; }
+.q-placar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid var(--rose);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+.q-placar-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--cream); line-height: 1; }
+.q-placar-label { font-size: 0.68rem; color: rgba(245,240,232,0.45); }
+.q-resultado h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px; }
+.q-resultado p { color: rgba(245,240,232,0.6); font-size: 0.9rem; margin-bottom: 24px; }
+
+.q-revisao { text-align: left; margin-bottom: 24px; }
+.q-revisao h4 { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,240,232,0.4); margin-bottom: 12px; }
+.q-item-revisao {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.83rem;
+  color: rgba(245,240,232,0.65);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.hidden { display: none; }
+
+/* ─── RODAPÉ ─── */
+footer {
+  background: var(--ink);
+  color: rgba(245,240,232,0.4);
+  text-align: center;
+  padding: 36px 20px;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  margin-top: 0;
+}
+footer strong { color: rgba(245,240,232,0.7); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 600px) {
+  .cards-grid { grid-template-columns: 1fr; }
+  #quiz { padding: 28px 20px; }
+  nav a { font-size: 0.72rem; padding: 12px 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-tag">Sociologia · Estudos de Gênero</div>
+  <h1>A <em>Construção Social</em><br>do Gênero</h1>
+  <p>Um guia introdutório aos conceitos fundamentais sobre gênero, sexo e desigualdade social — com quiz ao final.</p>
+  <div class="header-refs">
+    <div class="ref-chip">Izquierdo, M.J. — SCIAS, 2022</div>
+    <div class="ref-chip">Fávero, M.H. — UFPR, 2010</div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="#conceito">O que é gênero</a>
+  <a href="#natural">Natural × Social</a>
+  <a href="#naturalizacao">Naturalização</a>
+  <a href="#divisao">Divisão do trabalho</a>
+  <a href="#pensadoras">Pensadoras</a>
+  <a href="#mudanca">Mudança</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<main>
+
+  <!-- 1. O QUE É GÊNERO -->
+  <section id="conceito">
+    <div class="section-eyebrow">
+      <span class="eyebrow-num">01</span>
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-label">Conceito fundamental</span>
+    </div>
+    <h2>O que é gênero — e o que não é</h2>
+    <p>Gênero <strong>não é</strong> a mesma coisa que sexo biológico. Essa confusão é muito comum, mas os dois conceitos descrevem coisas distintas:</p>
+
+    <table class="tabela-genero">
+      <thead>
+        <tr><th>Sexo</th><th>Gênero</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Biológico</td><td>Social e psíquico</td></tr>
+        <tr><td>Características corporais (macho/fêmea)</td><td>Papéis, expectativas, identidades (masculino/feminino)</td></tr>
+        <tr><td>Dado pelo nascimento</td><td>Aprendido e construído culturalmente</td></tr>
+        <tr><td>Relativamente estável</td><td>Varia entre culturas e épocas históricas</td></tr>
+      </tbody>
+    </table>
+
+    <p>Os psiquiatras <strong>Stoller e Money</strong> foram os primeiros a formalizar essa distinção ao atender pacientes que sentiam que seu corpo não correspondia à sua identidade. Eles perceberam que era necessário separar, ao menos conceitualmente, dois aspectos da pessoa: o corpo (sexo) e a identidade psicossocial (gênero).</p>
+
+    <div class="destaque">
+      "Não se nasce mulher, torna-se mulher."
+      <span>— Simone de Beauvoir, O Segundo Sexo</span>
+    </div>
+
+    <p>Mais tarde, <strong>Judith Butler</strong> foi além: para ela, o próprio sexo é uma construção. O corpo não existe num vácuo social — ele é sempre interpretado, nomeado e significado dentro de relações de poder. O gênero, portanto, não é uma camada cultural sobre um sexo biológico neutro: é um <em>fazer</em>, um conjunto de práticas repetidas que produzem a ilusão de uma essência.</p>
+  </section>
+
+  <div class="divisor">§</div>
+
+  <!-- 2. NATURAL × SOCIAL -->
+  <section id="natural">
+    <div class="section-eyebrow">
+      <span class="eyebrow-num">02</span>
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-label">Uma falsa dicotomia</span>
+    </div>
+    <h2>Natural ou social? Os dois ao mesmo tempo</h2>
+    <p>Uma pergunta muito comum nos debates sobre gênero é: <em>"Mas isso é natural ou é cultural?"</em> Essa pergunta parte de dois erros fundamentais.</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">❌</div>
+        <h3>Erro 1: separação</h3>
+        <p>Natural e social são tratados como fatores independentes. Na verdade, o desenvolvimento biológico do organismo acontece sempre em interação com o meio social.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">❌</div>
+        <h3>Erro 2: imutabilidade</h3>
+        <p>Se algo é "natural", supõe-se que não pode mudar. Mas a humanidade voa sem ter asas e mergulha sem ter brânquias — a natureza é amplamente modificável.</p>
+      </div>
+    </div>
+
+    <p>O biólogo <strong>Lewontin</strong>, citado por Izquierdo, resume bem: todos os fenômenos humanos são simultaneamente sociais e biológicos. Genótipos muito similares podem produzir fenótipos muito diferentes, e vice-versa — dependendo do contexto em que o organismo se desenvolve.</p>
+
+    <div class="destaque">
+      "O biológico e o social não são separáveis, nem antitéticos, nem alternativos, nem complementares."
+      <span>— Lewontin et al., 1987, apud Izquierdo</span>
+    </div>
+
+    <p>Paradoxalmente, é <strong>mais fácil modificar características naturais</strong> (estendemos a expectativa de vida, tratamos doenças, voamos) do que transformar a organização social — que teima em reproduzir desigualdades mesmo quando há conhecimento e recursos para superá-las.</p>
+  </section>
+
+  <div class="divisor">§</div>
+
+  <!-- 3. NATURALIZAÇÃO -->
+  <section id="naturalizacao">
+    <div class="section-eyebrow">
+      <span class="eyebrow-num">03</span>
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-label">Mecanismo ideológico</span>
+    </div>
+    <h2>Naturalização, biologismo e a dicotomia emoção × razão</h2>
+    <p><strong>Naturalizar</strong> é fazer parecer inevitável e inata uma característica que é, na verdade, aprendida e construída socialmente. É um mecanismo ideológico central na manutenção das desigualdades de gênero.</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">🧬</div>
+        <h3>Biologismo</h3>
+        <p>Uso da biologia para justificar hierarquias sociais. Ex: "hormônios explicam por que mulheres são mais emotivas e homens, mais racionais."</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏛️</div>
+        <h3>Culturalismo</h3>
+        <p>Atribuir tudo ao ambiente social, ignorando o corpo. Também é reducionista — biológico e social não podem ser completamente separados.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔗</div>
+        <h3>Interacionismo</h3>
+        <p>A resposta mais adequada: organismos e meios são sistemas abertos que se modificam mutuamente. Nem genética pura, nem ambiente puro.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚖️</div>
+        <h3>Emoção × Razão</h3>
+        <p>A divisão cultural mais usada para justificar dominação masculina — como a razão é mais valorizada, atribuí-la ao masculino legitima a hierarquia.</p>
+      </div>
+    </div>
+
+    <p>Segundo <strong>Fávero</strong>, pesquisas mostram que meninos e meninas são muito mais parecidos do que diferentes em relação às emoções. O que varia é <em>como são socializados para expressá-las</em>: tristeza e medo são aceitos nas meninas; raiva e competitividade, nos meninos. Não por biologia — por socialização.</p>
+
+    <p>A chamada <strong>"ditadura de gênero"</strong> (Izquierdo) é a punição social sofrida por quem transgride esses padrões: "fulano é muito feminino", roupas diferentes para meninos e meninas, brinquedos separados. É como se houvesse o temor constante de que meninos se feminilizem ou meninas se masculinizem.</p>
+  </section>
+
+  <div class="divisor">§</div>
+
+  <!-- 4. DIVISÃO DO TRABALHO -->
+  <section id="divisao">
+    <div class="section-eyebrow">
+      <span class="eyebrow-num">04</span>
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-label">Base material do gênero</span>
+    </div>
+    <h2>A divisão sexual do trabalho e a formação da subjetividade</h2>
+    <p>A divisão sexual do trabalho não é apenas uma questão econômica — ela é o principal <strong>mecanismo de socialização</strong> e moldagem da personalidade segundo o gênero.</p>
+
+    <table class="tabela-genero">
+      <thead>
+        <tr><th>Posição feminina</th><th>Posição masculina</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Cuidado (filhos, idosos, doentes)</td><td>Produção de bens e serviços</td></tr>
+        <tr><td>Trabalho doméstico</td><td>Mercado de trabalho</td></tr>
+        <tr><td>Valor de uso (subjetivo, contextual)</td><td>Valor de troca (universal, mercantil)</td></tr>
+        <tr><td>Orientação ao outro, relações face a face</td><td>Orientação a objetivos, desapego do beneficiário</td></tr>
+        <tr><td>Autoavaliação dependente da aprovação alheia</td><td>Afirmação pelo domínio da realidade</td></tr>
+      </tbody>
+    </table>
+
+    <p>Ocupar a posição de cuidadora forma uma subjetividade voltada ao outro. Segundo Izquierdo, a mulher <strong>obtém satisfação principalmente por ser querida e valorizada</strong> — e só consegue se valorizar na medida em que se sente valorizada pelos outros. Isso não é essência; é o resultado de anos de socialização numa determinada posição.</p>
+
+    <div class="destaque">
+      "A mulher e o homem não são pontos de partida, mas o produto."
+      <span>— María Jesús Izquierdo</span>
+    </div>
+
+    <p>O sistema sexo/gênero <strong>não é de complementaridade</strong> — é de desigualdade. As atividades tipicamente femininas (cuidado, reprodução da vida) têm menor valor social do que as masculinas (produção, administração, decisão). A aparente complementaridade serve para mascarar essa assimetria.</p>
+  </section>
+
+  <div class="divisor">§</div>
+
+  <!-- 5. PENSADORAS -->
+  <section id="pensadoras">
+    <div class="section-eyebrow">
+      <span class="eyebrow-num">05</span>
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-label">Referências teóricas</span>
+    </div>
+    <h2>Principais pensadoras e pensadores</h2>
+
+    <div class="pensadoras">
+      <div class="pensadora">
+        <div class="pensadora-inicial">B</div>
+        <div>
+          <h4>Simone de Beauvoir</h4>
+          <p>Antecipou o debate ao afirmar que "não se nasce mulher, torna-se mulher". A biologia não basta para explicar a posição social da mulher — é preciso entender o que a humanidade fez da fêmea humana ao longo da história.</p>
+        </div>
+      </div>
+      <div class="pensadora">
+        <div class="pensadora-inicial">Bu</div>
+        <div>
+          <h4>Judith Butler</h4>
+          <p>Para Butler, o gênero é um "fazer" — não existe uma essência feminina ou masculina anterior às práticas sociais. O próprio sexo é construído pelo gênero, e não o contrário. Resistir às normas de gênero é possível, mas tem um preço social.</p>
+        </div>
+      </div>
+      <div class="pensadora">
+        <div class="pensadora-inicial">R</div>
+        <div>
+          <h4>Gayle Rubin</h4>
+          <p>Definiu o sistema sexo/gênero como o conjunto de relações sociais que transforma a sexualidade biológica em produto da atividade humana — organizando a divisão do trabalho e a orientação heterossexual do erotismo.</p>
+        </div>
+      </div>
+      <div class="pensadora">
+        <div class="pensadora-inicial">F</div>
+        <div>
+          <h4>Maria Helena Fávero</h4>
+          <p>Psicóloga brasileira que defende que o núcleo da socialização do gênero está na emoção: como sentimentos como apego, medo e culpa são atribuídos diferentemente a homens e mulheres, mantendo a dicotomia e as relações de poder.</p>
+        </div>
+      </div>
+      <div class="pensadora">
+        <div class="pensadora-inicial">I</div>
+        <div>
+          <h4>María Jesús Izquierdo</h4>
+          <p>Socióloga espanhola que analisa a construção social do gênero a partir da divisão sexual do trabalho e da formação da subjetividade. Critica tanto o biologismo quanto o culturalismo, defendendo uma perspectiva interacionista.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divisor">§</div>
+
+  <!-- 6. MUDANÇA -->
+  <section id="mudanca">
+    <div class="section-eyebrow">
+      <span class="eyebrow-num">06</span>
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-label">Possibilidade de transformação</span>
+    </div>
+    <h2>Se há construção, é possível reconstruir</h2>
+    <p>Ambos os textos convergem num ponto fundamental: como o gênero é uma construção histórica e social, ele <strong>pode ser transformado</strong>. Não estamos presos a papéis naturalizados.</p>
+
+    <p>A tomada de <strong>consciência crítica</strong> é o primeiro passo. Quando questionamos as "armadilhas conceituais" — as crenças que tomamos como óbvias sobre o que é "natural" para homens e mulheres — abrimos espaço para novas formas de organização social e de subjetividade.</p>
+
+    <div class="destaque">
+      "Se há construção, é possível reconstruir."
+      <span>— Maria Helena Fávero, Psicologia do Gênero, p. 24</span>
+    </div>
+
+    <p>Segundo Fávero, o ser humano convidado a refletir e questionar é capaz de se desprender de padrões "naturalizados" — tanto no plano pessoal quanto institucional. A mudança não é fácil nem automática, mas é possível. E começa pelo reconhecimento de que aquilo que parece natural é, na verdade, histórico.</p>
+  </section>
+
+</main>
+
+<!-- QUIZ -->
+<div style="max-width:820px;margin:0 auto;padding:0 20px 80px;">
+<div id="quiz">
+  <div class="quiz-header">
+    <div class="quiz-tag">📝 Teste seus conhecimentos</div>
+    <h2>Quiz — 10 Perguntas</h2>
+    <p>Responda as perguntas abaixo para fixar os conceitos apresentados.</p>
+  </div>
+
+  <!-- tela quiz -->
+  <div id="q-tela">
+    <div class="q-progresso">
+      <span id="q-prog-txt">Pergunta 1 de 10</span>
+      <span id="q-acertos-txt">✓ 0 acertos</span>
+    </div>
+    <div class="q-barra-bg"><div class="q-barra-fill" id="q-barra" style="width:10%"></div></div>
+
+    <div class="q-numero" id="q-num">Pergunta 1</div>
+    <div class="q-texto" id="q-texto"></div>
+    <div class="q-opcoes" id="q-opcoes"></div>
+    <div class="q-feedback" id="q-feedback"></div>
+    <button class="q-btn hidden" id="q-btn-prox" onclick="qProxima()">Próxima →</button>
+  </div>
+
+  <!-- tela resultado -->
+  <div id="q-resultado" class="q-resultado hidden">
+    <div class="q-placar">
+      <div class="q-placar-num" id="q-placar-num"></div>
+      <div class="q-placar-label">de 10</div>
+    </div>
+    <h3 id="q-titulo-res"></h3>
+    <p id="q-msg-res"></p>
+    <div class="q-revisao">
+      <h4>Revisão das respostas</h4>
+      <div id="q-lista-revisao"></div>
+    </div>
+    <button class="q-btn" onclick="qReiniciar()">🔄 Tentar novamente</button>
+  </div>
+</div>
+</div>
+
+<!-- RODAPÉ -->
+<footer>
+  <strong>A Construção Social do Gênero</strong><br>
+  Baseado em: IZQUIERDO, M.J. <em>A construção social do gênero.</em> Revista SCIAS, v.5, n.1, 2022.<br>
+  FÁVERO, M.H. <em>Psicologia do gênero.</em> Curitiba: UFPR, 2010.
+</footer>
+
+<script>
+const perguntas = [
+  {
+    texto: "O que é gênero?",
+    opcoes: [
+      "A mesma coisa que sexo biológico.",
+      "Uma construção social sobre o que é 'ser homem' ou 'ser mulher'.",
+      "Um conceito exclusivamente hormonal.",
+      "Sinônimo de orientação sexual."
+    ],
+    correta: 1,
+    explicacao: "Gênero é o conjunto de significados, papéis e expectativas sociais atribuídos ao sexo biológico. É aprendido culturalmente, não dado pela biologia."
+  },
+  {
+    texto: "O que significa 'naturalizar' uma característica de gênero?",
+    opcoes: [
+      "Valorizar o comportamento natural das pessoas.",
+      "Tratar como inata uma característica que é, na verdade, aprendida socialmente.",
+      "Estudar o gênero pela perspectiva da biologia.",
+      "Reconhecer diferenças entre homens e mulheres."
+    ],
+    correta: 1,
+    explicacao: "Naturalizar é fazer parecer inevitável algo que é construído historicamente — como dizer que 'mulher é naturalmente mais sensível'."
+  },
+  {
+    texto: "Quem foram os primeiros a propor formalmente a distinção entre sexo e gênero?",
+    opcoes: [
+      "Simone de Beauvoir e Judith Butler.",
+      "Marx e Freud.",
+      "Os psiquiatras Stoller e Money.",
+      "Gayle Rubin e Monique Wittig."
+    ],
+    correta: 2,
+    explicacao: "Stoller e Money desenvolveram a distinção ao trabalhar com pacientes que sentiam que seu corpo não correspondia à sua identidade de gênero."
+  },
+  {
+    texto: "A famosa frase 'não se nasce mulher, torna-se mulher' é de:",
+    opcoes: [
+      "Judith Butler.",
+      "Simone de Beauvoir.",
+      "Maria Helena Fávero.",
+      "Gayle Rubin."
+    ],
+    correta: 1,
+    explicacao: "Beauvoir, em 'O Segundo Sexo', mostrou que o feminino é uma construção social e histórica, não uma consequência automática do corpo."
+  },
+  {
+    texto: "Segundo os textos, biológico e social são:",
+    opcoes: [
+      "Fatores completamente independentes.",
+      "Opostos irreconciliáveis.",
+      "Inseparáveis — o organismo se desenvolve na interação com o meio.",
+      "O mesmo fenômeno com nomes diferentes."
+    ],
+    correta: 2,
+    explicacao: "Lewontin afirma que todos os fenômenos humanos são simultaneamente sociais e biológicos. Organismo e meio são sistemas abertos que se influenciam mutuamente."
+  },
+  {
+    texto: "A dicotomia 'emoção × razão' serve socialmente para:",
+    opcoes: [
+      "Explicar diferenças cognitivas comprovadas entre homens e mulheres.",
+      "Mostrar que mulheres são mais inteligentes emocionalmente.",
+      "Justificar a dominação masculina, já que a razão é mais valorizada culturalmente.",
+      "Fundamentar políticas de saúde pública."
+    ],
+    correta: 2,
+    explicacao: "Como a razão é mais valorizada do que a emoção em nossa cultura, atribuir razão ao masculino e emoção ao feminino serve para legitimar a superioridade social dos homens."
+  },
+  {
+    texto: "O que é a 'ditadura de gênero', conceito usado por Izquierdo?",
+    opcoes: [
+      "Um regime político que proíbe falar sobre gênero.",
+      "A punição social de quem não se encaixa nos papéis esperados para seu sexo.",
+      "A obrigatoriedade de trabalho para mulheres.",
+      "Um sistema de cotas de gênero."
+    ],
+    correta: 1,
+    explicacao: "A ditadura de gênero é o conjunto de pressões sociais que obrigam fêmeas a serem femininas e machos a serem masculinos, penalizando quem transgride essa norma."
+  },
+  {
+    texto: "Para Judith Butler, o gênero é:",
+    opcoes: [
+      "Determinado pelos hormônios.",
+      "Uma interpretação direta do corpo biológico.",
+      "Um fazer — algo que se constitui nas práticas cotidianas, não uma essência fixa.",
+      "Sinônimo de identidade sexual."
+    ],
+    correta: 2,
+    explicacao: "Butler afirma que 'o gênero é um fazer' — não existe uma essência feminina ou masculina prévia. O gênero se constitui nas práticas e repetições do cotidiano."
+  },
+  {
+    texto: "Segundo Fávero, onde reside o núcleo central da socialização do gênero?",
+    opcoes: [
+      "Na divisão do trabalho no mercado formal.",
+      "Na socialização das diferenças nas experiências emocionais.",
+      "Na biologia reprodutiva.",
+      "No papel da escola."
+    ],
+    correta: 1,
+    explicacao: "Fávero defende que é na emoção — como sentimentos como apego, medo e culpa são atribuídos diferentemente a cada gênero — que reside o núcleo da construção do gênero."
+  },
+  {
+    texto: "Segundo os textos, mudar as relações de gênero depende principalmente de:",
+    opcoes: [
+      "Avanços genéticos e biotecnológicos.",
+      "Leis que proíbam estereótipos.",
+      "Intervenções cirúrgicas.",
+      "Tomada de consciência crítica sobre os papéis naturalizados."
+    ],
+    correta: 3,
+    explicacao: "Tanto Fávero quanto Izquierdo apontam a consciência crítica como ponto de partida: 'se há construção, é possível reconstruir'."
+  }
+];
+
+let qAtual = 0, qAcertos = 0, qRespostas = [];
+
+function qMostrar() {
+  const p = perguntas[qAtual];
+  document.getElementById('q-num').textContent = `Pergunta ${qAtual + 1}`;
+  document.getElementById('q-texto').textContent = p.texto;
+  document.getElementById('q-prog-txt').textContent = `Pergunta ${qAtual + 1} de 10`;
+  document.getElementById('q-acertos-txt').textContent = `✓ ${qAcertos} acertos`;
+  document.getElementById('q-barra').style.width = `${(qAtual / 10) * 100 + 10}%`;
+
+  const fb = document.getElementById('q-feedback');
+  fb.className = 'q-feedback';
+  fb.textContent = '';
+  document.getElementById('q-btn-prox').classList.add('hidden');
+
+  const cont = document.getElementById('q-opcoes');
+  cont.innerHTML = '';
+  p.opcoes.forEach((op, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'q-opcao';
+    btn.textContent = op;
+    btn.onclick = () => qResponder(i);
+    cont.appendChild(btn);
+  });
+}
+
+function qResponder(idx) {
+  const p = perguntas[qAtual];
+  const btns = document.querySelectorAll('.q-opcao');
+  btns.forEach(b => b.disabled = true);
+
+  const ok = idx === p.correta;
+  if (ok) qAcertos++;
+  qRespostas.push({ ok, correta: p.correta, textoCorreta: p.opcoes[p.correta], pergunta: `P${qAtual+1}` });
+
+  btns[idx].classList.add(ok ? 'correta' : 'errada');
+  if (!ok) btns[p.correta].classList.add('correta');
+
+  const fb = document.getElementById('q-feedback');
+  fb.textContent = (ok ? '✅ Correto! ' : '❌ Incorreto. ') + p.explicacao;
+  fb.className = `q-feedback show ${ok ? 'ok' : 'nao'}`;
+
+  const btn = document.getElementById('q-btn-prox');
+  btn.classList.remove('hidden');
+  btn.textContent = qAtual < 9 ? 'Próxima →' : 'Ver resultado';
+}
+
+function qProxima() {
+  qAtual++;
+  if (qAtual < 10) { qMostrar(); }
+  else { qMostrarResultado(); }
+}
+
+function qMostrarResultado() {
+  document.getElementById('q-tela').classList.add('hidden');
+  document.getElementById('q-resultado').classList.remove('hidden');
+  document.getElementById('q-placar-num').textContent = qAcertos;
+
+  let titulo, msg;
+  if (qAcertos >= 9) { titulo = '🏆 Excelente!'; msg = 'Você dominou os conceitos. Ótima compreensão sobre a construção social do gênero!'; }
+  else if (qAcertos >= 7) { titulo = '👏 Muito bem!'; msg = 'Boa base sobre o tema. Revise os pontos em que errou para fixar ainda melhor.'; }
+  else if (qAcertos >= 5) { titulo = '📖 Quase lá!'; msg = 'Você captou parte do conteúdo. Vale reler as seções sobre naturalização, gênero e divisão do trabalho.'; }
+  else { titulo = '💡 Continue estudando!'; msg = 'O tema tem muitas camadas — releia o material acima e tente novamente!'; }
+
+  document.getElementById('q-titulo-res').textContent = titulo;
+  document.getElementById('q-msg-res').textContent = msg;
+
+  const lista = document.getElementById('q-lista-revisao');
+  lista.innerHTML = '';
+  qRespostas.forEach(r => {
+    const div = document.createElement('div');
+    div.className = 'q-item-revisao';
+    div.innerHTML = `<span>${r.ok ? '✅' : '❌'}</span><span><strong>${r.pergunta}.</strong> ${r.ok ? 'Correto' : `Errado — certa: "${r.textoCorreta}"`}</span>`;
+    lista.appendChild(div);
+  });
+}
+
+function qReiniciar() {
+  qAtual = 0; qAcertos = 0; qRespostas = [];
+  document.getElementById('q-resultado').classList.add('hidden');
+  document.getElementById('q-tela').classList.remove('hidden');
+  qMostrar();
+}
+
+qMostrar();
+</script>
+</body>
+</html>
